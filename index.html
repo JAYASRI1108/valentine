@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Logesh ❤️ - Forever Yours</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    overflow:auto;
+    font-family:'Poppins', sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+    background-image:url('mahal.png');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* Background Slider */
+.bg-slider{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index:-2;
+}
+
+.bg-slider img{
+    position:absolute;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center;
+    opacity:1;
+    animation:none;
+}
+
+@keyframes fade{
+    0%{opacity:0;}
+    10%{opacity:1;}
+    20%{opacity:1;}
+    30%{opacity:0;}
+    100%{opacity:0;}
+}
+
+/* Dark overlay */
+.overlay{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.3);
+    z-index:-1;
+}
+
+/* Heading */
+h1{
+    font-family:'Dancing Script', cursive;
+    font-size:60px;
+    margin-top:80px;
+    text-shadow:0 0 20px pink;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:25px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Floating Love Quotes */
+.floating-quote{
+    position:fixed;
+    font-size:18px;
+    color:#ffccdd;
+    text-shadow:0 0 10px #ff4081;
+    font-style:italic;
+    font-weight:500;
+    pointer-events:none;
+    z-index:5;
+    white-space:nowrap;
+}
+
+@keyframes floatUp{
+    0%{
+        opacity:0;
+        transform:translateY(20px) translateX(0);
+    }
+    10%{
+        opacity:1;
+    }
+    90%{
+        opacity:1;
+    }
+    100%{
+        opacity:0;
+        transform:translateY(-100vh) translateX(100px);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    body{
+        overflow-y:auto;
+    }
+    
+    h1{
+        font-size:40px;
+        margin-top:60px;
+    }
+    
+    .hamburger{
+        display:flex !important;
+    }
+    
+    .navbar-custom{
+        position:fixed;
+        top:60px;
+        left:0;
+        right:0;
+        flex-direction:column;
+        width:100%;
+        max-height:0;
+        overflow:hidden;
+        transition:max-height 0.3s ease;
+        background:rgba(0,0,0,0.95);
+        backdrop-filter:blur(10px);
+        padding:0;
+        gap:0;
+        display:none !important;
+        justify-content:flex-start;
+    }
+    
+    .navbar-custom.active{
+        display:flex !important;
+        max-height:400px;
+        padding:20px 0;
+        gap:0;
+    }
+    
+    .nav-btn{
+        padding:15px 20px;
+        font-size:14px;
+        border-radius:0;
+        width:100%;
+        text-align:left;
+        border-bottom:1px solid rgba(255,64,129,0.2);
+    }
+    
+    .love-btn{
+        padding:10px 20px;
+        font-size:14px;
+        width:90%;
+        max-width:300px;
+    }
+    
+    .story-container{
+        margin:100px auto 20px;
+        padding:20px;
+        font-size:16px;
+        line-height:1.8;
+    }
+    
+    .story-section{
+        padding:15px;
+        margin:15px 0;
+    }
+    
+    .story-section h2{
+        font-size:18px;
+    }
+    
+    .story-section p{
+        font-size:14px;
+    }
+    
+    .gallery-container{
+        grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+        gap:10px;
+        padding:100px 10px 10px;
+    }
+    
+    .gallery-item{
+        height:150px;
+        border-radius:10px;
+    }
+    
+    .memories-container{
+        grid-template-columns:1fr;
+        gap:15px;
+        padding:100px 15px 15px;
+    }
+    
+    .memory-card{
+        padding:20px;
+    }
+    
+    .memory-title{
+        font-size:18px;
+    }
+    
+    .memory-text{
+        font-size:14px;
+    }
+    
+    #bloomingRose{
+        width:300px !important;
+        height:300px !important;
+    }
+    
+    .languages-heart{
+        width:100%;
+        height:600px;
+        margin:50px 10px;
+    }
+    
+    .language-item{
+        width:30px;
+        height:30px;
+        font-size:8px;
+    }
+    
+    .floating-quote{
+        font-size:14px;
+    }
+    
+    #lyrics{
+        font-size:14px;
+        height:auto;
+    }
+    
+    .love-btn[onclick="bloomPetal()"]{
+        width:200px;
+    }
+    
+    #bloomCount{
+        font-size:12px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1{
+        font-size:28px;
+        margin-top:50px;
+    }
+    
+    .navbar-custom{
+        gap:6px;
+        padding:10px;
+    }
+    
+    .nav-btn{
+        padding:10px 12px;
+        font-size:12px;
+        border-radius:12px;
+        width:100%;
+    }
+    
+    .love-btn{
+        padding:8px 15px;
+        font-size:12px;
+    }
+    
+    .story-container{
+        margin:80px auto 15px;
+        padding:15px;
+        font-size:14px;
+        line-height:1.6;
+    }
+    
+    .gallery-container{
+        grid-template-columns:repeat(2, 1fr);
+        gap:8px;
+        padding:90px 8px 8px;
+    }
+    
+    .gallery-item{
+        height:120px;
+    }
+    
+    #bloomingRose{
+        width:250px !important;
+        height:250px !important;
+    }
+    
+    .memories-container{
+        padding:90px 10px 10px;
+    }
+    
+    .memory-card{
+        padding:15px;
+    }
+    
+    .memory-title{
+        font-size:16px;
+    }
+    
+    .memory-text{
+        font-size:12px;
+    }
+    
+    .languages-heart{
+        height:400px;
+        margin:30px 10px;
+    }
+    
+    .language-item{
+        width:25px;
+        height:25px;
+        font-size:7px;
+    }
+    
+    .floating-quote{
+        font-size:12px;
+        max-width:90vw;
+    }
+}
+
+/* Lyrics typing */
+#lyrics{
+    font-size:18px;
+    margin-top:20px;
+    min-height:30px;
+    color:#ffccdd;
+    text-shadow:0 0 10px #ff4081;
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes glow{
+    0%, 100%{text-shadow:0 0 20px #ff4081, 0 0 40px #ff1493;}
+    50%{text-shadow:0 0 30px #ff4081, 0 0 60px #ff1493, 0 0 80px #ff69b4;}
+}
+
+/* Button */
+.love-btn{
+    margin-top:40px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4081;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+.love-btn:hover{
+    transform:scale(1.1);
+    background:#f50057;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-3;
+}
+
+/* Navigation */
+.navbar-custom{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    background:rgba(0,0,0,0.8);
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:15px;
+    backdrop-filter:blur(10px);
+    flex-wrap:wrap;
+}
+
+.nav-btn{
+    color:#ff99cc;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:20px;
+    transition:0.3s;
+    border:2px solid transparent;
+    font-weight:bold;
+}
+
+.nav-btn:hover, .nav-btn.active{
+    border-color:#ff4081;
+    background:#ff4081;
+    color:white;
+}
+
+/* Hamburger Menu */
+.hamburger{
+    display:none;
+    position:fixed;
+    top:15px;
+    right:20px;
+    z-index:1001;
+    background:none;
+    border:none;
+    cursor:pointer;
+    flex-direction:column;
+    gap:6px;
+    padding:5px;
+}
+
+.hamburger span{
+    width:25px;
+    height:3px;
+    background:#ff99cc;
+    border-radius:2px;
+    transition:0.3s;
+}
+
+.hamburger.active span:nth-child(1){
+    transform:rotate(45deg) translate(10px, 10px);
+}
+
+.hamburger.active span:nth-child(2){
+    opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+    transform:rotate(-45deg) translate(7px, -7px);
+}
+
+/* Desktop - keep hamburger hidden and navbar visible */
+@media (min-width: 769px){
+    .hamburger{
+        display:none !important;
+    }
+    
+    .navbar-custom{
+        max-height:none !important;
+        overflow:visible !important;
+        padding:15px !important;
+        gap:30px !important;
+        flex-direction:row !important;
+        top:0 !important;
+    }
+    
+    .nav-btn{
+        width:auto !important;
+        padding:10px 20px !important;
+    }
+}
+
+/* Page container */
+.page{
+    display:none;
+    animation:fadeIn 0.5s;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Gallery page styles */
+.gallery-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+    padding:120px 30px 30px;
+}
+
+.gallery-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    height:250px;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(255,64,129,0.3);
+    transition:0.3s;
+}
+
+.gallery-item:hover{
+    transform:scale(1.05);
+    box-shadow:0 15px 40px rgba(255,64,129,0.6);
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.3s;
+}
+
+.gallery-item:hover img{
+    filter:brightness(1.2);
+}
+
+/* Story page */
+.story-container{
+    max-width:800px;
+    margin:120px auto 50px;
+    padding:40px;
+    text-align:left;
+    line-height:2;
+    font-size:18px;
+}
+
+.story-section{
+    margin:30px 0;
+    padding:20px;
+    background:rgba(255,64,129,0.1);
+    border-left:4px solid #ff4081;
+    border-radius:10px;
+    animation:slideIn 0.8s ease-out;
+    color:#000;
+}
+
+@keyframes slideIn{
+    from{
+        opacity:0;
+        transform:translateX(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/* Memories page */
+.memories-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+    padding:120px 30px 30px;
+}
+
+.memory-card{
+    background:linear-gradient(135deg, rgba(255,64,129,0.1), rgba(255,192,203,0.1));
+    border:2px solid #ff4081;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    transition:0.3s;
+    transform:perspective(1000px) rotateY(0deg);
+}
+
+.memory-card:hover{
+    transform:scale(1.05) translateY(-10px);
+    box-shadow:0 15px 40px rgba(255,64,129,0.4);
+    background:linear-gradient(135deg, rgba(255,64,129,0.2), rgba(255,192,203,0.2));
+}
+
+.memory-date{
+    font-size:14px;
+    color:#ff99cc;
+    margin-bottom:10px;
+}
+
+.memory-title{
+    font-size:24px;
+    font-weight:bold;
+    margin:10px 0;
+    color:#ff4081;
+}
+
+.memory-text{
+    font-size:16px;
+    color:#000;
+    line-height:1.6;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Hamburger Menu -->
+<button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<!-- Navigation Bar -->
+<div class="navbar-custom" id="navbar">
+    <button class="nav-btn active" onclick="showPage('home'); closeMenu();">💕 Home</button>
+    <button class="nav-btn" onclick="showPage('gallery'); closeMenu();">📸 Gallery</button>
+    <button class="nav-btn" onclick="showPage('story'); closeMenu();">📖 Our Story</button>
+    <button class="nav-btn" onclick="showPage('memories'); closeMenu();">✨ Memories</button>
+    <button class="nav-btn" onclick="showPage('letter'); closeMenu();">💌 Love Letter</button>
+    <button class="nav-btn" onclick="showPage('calculator'); closeMenu();">💑 Love Calculator</button>
+</div>
+
+<!-- PAGE 1: HOME -->
+<div id="home" class="page active">
+    <!-- Background Image -->
+    <div class="bg-slider" style="display:none;"></div>
+
+    <div class="overlay"></div>
+    <canvas id="fireworks"></canvas>
+
+    <div style="position:relative; z-index:10; margin-top:150px; animation:slideDown 1s ease-out;">
+        <h1 style="font-size:80px; margin-bottom:20px; animation:glow 2s ease-in-out infinite;">Logesh 💕</h1>
+        <h3 style="font-size:32px; font-weight:300; margin:20px 0; letter-spacing:2px;">My Forever Love</h3>
+        <p style="font-size:20px; color:#ff99cc; margin:30px 0; font-style:italic;">Every moment with you feels like a dream I never want to wake up from</p>
+        <div id="lyrics" style="font-size:18px; min-height:30px; margin:30px 0; color:#ffccdd;"></div>
+        <button class="love-btn" onclick="proposal()" style="padding:15px 40px; font-size:20px; margin-top:50px;">Tell Me Forever 💖</button>
+    </div>
+</div>
+
+<!-- PAGE 2: GALLERY -->
+<div id="gallery" class="page">
+    <div class="gallery-container">
+        <div class="gallery-item">
+            <img src="cheran.png" alt="Cheran">
+        </div>
+        <div class="gallery-item">
+            <img src="dinner.png" alt="Dinner">
+        </div>
+        <div class="gallery-item">
+            <img src="keychain.png" alt="Keychain">
+        </div>
+        <div class="gallery-item">
+            <img src="lotus.png" alt="Lotus">
+        </div>
+        <div class="gallery-item">
+            <img src="mahal.png" alt="Mahal">
+        </div>
+        <div class="gallery-item">
+            <img src="mall.png" alt="Mall">
+        </div>
+        <div class="gallery-item">
+            <img src="propose.png" alt="Propose">
+        </div>
+        <div class="gallery-item">
+            <img src="refresh.png" alt="Refresh">
+        </div>
+        <div class="gallery-item">
+            <img src="zero.png" alt="Zero">
+        </div>
+        <div class="gallery-item">
+            <img src="zoho.png" alt="Zoho">
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 3: OUR STORY -->
+<div id="story" class="page">
+    <div class="story-container">
+        <h1 style="text-align:center; color:#ff4081; margin-bottom:40px;">Our Love Story 💕</h1>
+        
+        <div class="story-section">
+            <h2>� The MERN Stack Workshop</h2>
+            <p>It all began at Kumarasamy College during a MERN Stack workshop. Amidst the talk of code and web development, the two of you found a connection, sharing laughs and bright smiles while the rest of the class worked away at their computers.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🏛️ Historic Wandering at the Mahal</h2>
+            <p>The journey continued with a visit to the majestic Madurai Nayakar Mahal. You walked hand-in-hand through the grand, sunlit pillars of history, taking in the beautiful architecture of the palace together.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🛍️ Brookefields Mall Adventure</h2>
+            <p>The scene then shifted to the modern vibes of Brookefields Mall in Coimbatore. After a quick change into stylish new outfits, you both enjoyed a day of exploring the mall and walking through the crowded aisles together.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🧃 Dates at Refresh Juice Shop</h2>
+            <p>Many quiet days were spent at the Refresh Juice Shop. Sitting across from each other at small tables, you shared colorful fresh juices and deep conversations in your favorite hangout spot.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🌙 A Romantic Moment in the Street</h2>
+            <p>In a quiet, moonlit street away from the crowds, you shared a romantic moment under the glow of the streetlights where he leaned in and kissed you, marking a beautiful memory in your journey.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🏫 Visiting Cheran School</h2>
+            <p>You took a trip down memory lane by visiting Cheran School, the place where you studied. To match the atmosphere, you both wore school-style uniforms as you walked through the campus where your early memories were made.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>😂 The Cybersecurity Practical Trouble</h2>
+            <p>During a Cybersecurity practical, things took a funny but stressful turn. You both got caught playing "Stone, Paper, Scissors" instead of focusing on the lab work. The external examiner was furious, scolding you both and sternly marking a big "0" on both of your papers.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🔑 The Tom and Jerry Surprise</h2>
+            <p>While he was traveling from Chennai back to Karur, he made a special stop at your house. When the street was empty and quiet, he surprised you with a Tom and Jerry keychain, a sweet token of his trip just for you.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🚂 A Farewell at the Railway Station</h2>
+            <p>When it was time for him to head back to Chennai, you met him at the railway station. To make sure he didn't go hungry during the night journey, you lovingly prepared and gave him dinner before he boarded the train.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>🌸 The Sacred Lotus from Shivan Temple</h2>
+            <p>In a beautiful final gesture, he visited the Shivan Temple in Karur. Dressed in smart formal attire, he found you in the street and presented you with a sacred lotus he had brought back from the temple - a symbol of his love and devotion to you.</p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 4: MEMORIES -->
+<div id="memories" class="page">
+    <h1 style="text-align:center; padding-top:100px; margin-bottom:30px; color:#ff4081;">Our Special Moments ✨</h1>
+    
+    <div style="text-align:center; margin:40px 0; padding:20px; background:rgba(0,0,0,0.3); border-radius:20px; display:inline-block; margin-left:auto; margin-right:auto;">
+        <svg id="bloomingRose" width="450" height="450" viewBox="0 0 450 450" style="margin:0 auto; display:block;">
+            <defs>
+                <radialGradient id="roseGrad" cx="35%" cy="35%">
+                    <stop offset="0%" style="stop-color:#ff6b8a;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#c41e3a;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+            
+            <!-- Stem -->
+            <path d="M 225 320 Q 220 360 215 410" stroke="#3d5c0f" stroke-width="6" fill="none" stroke-linecap="round"/>
+            
+            <!-- Left Branch with leaves -->
+            <path d="M 225 340 Q 180 355 150 375" stroke="#3d5c0f" stroke-width="4" fill="none"/>
+            <ellipse cx="155" cy="370" rx="25" ry="38" fill="#2d7a2d" transform="rotate(-35 155 370)"/>
+            <ellipse cx="185" cy="355" rx="22" ry="35" fill="#3d9d3d" transform="rotate(-20 185 355)"/>
+            
+            <!-- Right Branch with leaves -->
+            <path d="M 225 350 Q 270 360 300 380" stroke="#3d5c0f" stroke-width="4" fill="none"/>
+            <ellipse cx="295" cy="375" rx="25" ry="38" fill="#2d7a2d" transform="rotate(35 295 375)"/>
+            <ellipse cx="265" cy="360" rx="22" ry="35" fill="#3d9d3d" transform="rotate(20 265 360)"/>
+            
+            <!-- Outer petals (layer 1) - 4 petals -->
+            <g id="petal-1" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 70 Q 190 40 165 60 Q 185 110 225 120 Z" fill="url(#roseGrad)" stroke="#a01e32" stroke-width="1.5"/>
+            </g>
+            <g id="petal-2" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 70 Q 260 35 285 55 Q 265 115 225 120 Z" fill="url(#roseGrad)" stroke="#a01e32" stroke-width="1.5"/>
+            </g>
+            <g id="petal-3" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 120 Q 275 85 310 110 Q 270 160 225 170 Z" fill="#ff5a79" stroke="#b0273f" stroke-width="1.5"/>
+            </g>
+            <g id="petal-4" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 120 Q 175 90 140 115 Q 180 165 225 170 Z" fill="#ff5a79" stroke="#b0273f" stroke-width="1.5"/>
+            </g>
+            
+            <!-- Middle petals (layer 2) - 4 petals -->
+            <g id="petal-5" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 170 Q 280 140 320 170 Q 280 215 225 225 Z" fill="#ff6b8a" stroke="#c41e3a" stroke-width="1.5"/>
+            </g>
+            <g id="petal-6" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 170 Q 170 145 130 175 Q 170 220 225 225 Z" fill="#ff6b8a" stroke="#c41e3a" stroke-width="1.5"/>
+            </g>
+            <g id="petal-7" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 225 Q 290 210 330 245 Q 270 280 225 285 Z" fill="#ff8fa3" stroke="#d4334d" stroke-width="1.5"/>
+            </g>
+            <g id="petal-8" class="rose-petal" style="opacity:0; transition:opacity 0.8s;">
+                <path d="M 225 225 Q 160 210 120 245 Q 180 280 225 285 Z" fill="#ff8fa3" stroke="#d4334d" stroke-width="1.5"/>
+            </g>
+            
+            <!-- Center bud -->
+            <circle cx="225" cy="200" r="22" fill="#ffb6c1" stroke="#ff69b4" stroke-width="2"/>
+            <ellipse cx="225" cy="190" rx="12" ry="15" fill="#ffc0cb" opacity="0.8"/>
+            <circle cx="225" cy="205" r="8" fill="#ff1493" opacity="0.6"/>
+        </svg>
+        <br>
+        <button class="love-btn" onclick="bloomPetal()" style="padding:15px 40px; font-size:18px; margin-top:20px; width:200px;">🌹 Bloom Petal</button>
+        <p id="bloomCount" style="color:#ff99cc; margin-top:15px; font-size:16px; font-weight:bold;">Petals Bloomed: 0/8</p>
+    </div>
+
+    <h2 style="text-align:center; color:#ff4081; margin:40px 0 30px;">Cherished Memories 💕</h2>
+    <div class="memories-container">
+        <div class="memory-card">
+            <div style="font-size:40px; margin-bottom:10px;">😍</div>
+            <div class="memory-title">First Meet</div>
+            <div class="memory-date">The Day Everything Changed</div>
+            <div class="memory-text">The moment I saw you, I knew something special was about to happen. You took my breath away with just one smile.</div>
+        </div>
+
+        <div class="memory-card">
+            <div style="font-size:40px; margin-bottom:10px;">💑</div>
+            <div class="memory-title">First Hug</div>
+            <div class="memory-date">Safe in Your Arms</div>
+            <div class="memory-text">Wrapped in your arms, I found where I belong. That hug said a thousand words our lips couldn't express yet.</div>
+        </div>
+
+        <div class="memory-card">
+            <div style="font-size:40px; margin-bottom:10px;">💋</div>
+            <div class="memory-title">First Kiss</div>
+            <div class="memory-date">When Time Stood Still</div>
+            <div class="memory-text">That magical moment when our lips met, and the whole world faded away. Just you and me, forever.</div>
+        </div>
+
+        <div class="memory-card">
+            <div style="font-size:40px; margin-bottom:10px;">🌙</div>
+            <div class="memory-title">Late Night Talks</div>
+            <div class="memory-date">Midnight Confessions</div>
+            <div class="memory-text">Under the stars, sharing our deepest dreams and fears. Those moments connected our souls in ways we never imagined.</div>
+        </div>
+
+        <div class="memory-card">
+            <div style="font-size:40px; margin-bottom:10px;">🎂</div>
+            <div class="memory-title">Your Birthday</div>
+            <div class="memory-date">Celebrating You</div>
+            <div class="memory-text">Making your day special is the greatest joy. Seeing you smile is all the birthday gift I ever need.</div>
+        </div>
+
+        <div class="memory-card">
+            <div style="font-size:40px; margin-bottom:10px;">🌹</div>
+            <div class="memory-title">Forever Promise</div>
+            <div class="memory-date">Always & Forever</div>
+            <div class="memory-text">I promise to create a thousand more beautiful memories with you. You are my forever, Logesh.</div>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 5: LOVE LETTER -->
+<div id="letter" class="page">
+    <div style="max-width:800px; margin:120px auto; padding:40px; background:rgba(255,192,203,0.1); border:2px solid #ff4081; border-radius:15px; box-shadow:0 10px 40px rgba(255,64,129,0.3);">
+        <h1 style="text-align:center; color:#ff4081; margin-bottom:10px; font-size:48px;">💌 A Letter for You</h1>
+        <p style="text-align:center; color:#ff99cc; font-size:16px; margin-bottom:30px;">My Dearest Logesh</p>
+        
+        <div style="color:#000; font-size:18px; line-height:2; text-align:left; font-family:'Georgia', serif;">
+            <p>
+                My dearest Logesh,<br><br>
+                As I sit down to write this letter, my heart is overflowing with emotions that words can barely capture. How do I express in mere words what you mean to me? You are the reason my heart beats, the reason I smile when I wake up, and the reason I believe in forever.
+            </p>
+            
+            <p>
+                From that very first day at the MERN Stack workshop, when our eyes met amidst the talk of code and technology, I knew something extraordinary was about to happen. You weren't just another face in the crowd - you were the person my soul had been searching for. In that moment, I felt like I had come home.
+            </p>
+            
+            <p>
+                Every moment with you has been a blessing. Walking hand-in-hand through the magnificent halls of the Madurai Nayakar Mahal, exploring the modern vibes of Brookefields Mall, sitting across from you at our favorite Refresh Juice Shop - each memory is a precious gem that I treasure with all my heart.
+            </p>
+            
+            <p>
+                But what I love most isn't just these grand moments. It's the way you look at me. It's the warmth in your smile. It's how you make me feel safe, loved, and cherished every single day. It's the late-night conversations where we share our dreams and fears. It's the laughter we share, even during difficult moments.
+            </p>
+            
+            <p>
+                Logesh, you have taught me what true love means. You've shown me that love isn't just a feeling - it's a choice we make every day to stand by each other, to support each other, and to grow together. You are my greatest blessing, my sweetest dream, and my forever love.
+            </p>
+            
+            <p>
+                I promise you, with all my heart and soul, that I will love you unconditionally. Through every season of life - through joy and sorrow, success and challenges - I will stand by your side. You are my today and all my tomorrows. Every dream I have, I dream with you in it.
+            </p>
+            
+            <p>
+                Thank you for choosing me. Thank you for being patient with me, for supporting my dreams, and for making me feel like the most special person in the world. You are my soulmate, my best friend, and my forever love.
+            </p>
+            
+            <p>
+                Forever is not enough time to love you. But I will spend every moment of my life trying to show you just how deeply, madly, and completely I love you.
+            </p>
+            
+            <p style="margin-top:30px;">
+                With all my love and devotion,<br>
+                <span style="font-size:24px;">💕</span><br>
+                Jayasri<br>
+                <span style="font-size:14px; color:#ff4081;">February 14, 2026</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 6: LOVE CALCULATOR -->
+<div id="calculator" class="page">
+    <div style="max-width:700px; margin:120px auto; padding:50px; text-align:center;">
+        <h1 style="color:#ff4081; margin-bottom:20px; font-size:48px;">💑 Love Calculator</h1>
+        <p style="color:#ff99cc; font-size:18px; margin-bottom:40px;">Calculate our Love Percentage! 💕</p>
+        
+        <div style="background:linear-gradient(135deg, rgba(255,64,129,0.2), rgba(255,192,203,0.2)); border:3px solid #ff4081; border-radius:30px; padding:50px; margin-bottom:30px;">
+            <div id="loveResult" style="margin-bottom:30px;">
+                <p style="color:#ffccdd; font-size:16px; margin-bottom:20px;">Click the button to calculate your love percentage!</p>
+            </div>
+            
+            <button class="love-btn" onclick="calculateLove()" style="padding:20px 50px; font-size:20px; width:250px; margin-bottom:30px;">
+                Calculate Love ❤️
+            </button>
+            
+            <div id="lovePercentage" style="font-size:80px; font-weight:bold; color:#ff4081; margin:30px 0; text-shadow:0 0 20px #ff1493; display:none;">
+                <span id="percentage">0</span>%
+            </div>
+            
+            <div id="loveMessage" style="font-size:24px; color:#ffccdd; font-style:italic; text-shadow:0 0 10px #ff4081; display:none; margin-top:30px;">
+            </div>
+            
+            <div id="loveEmoji" style="font-size:100px; margin:30px 0; display:none;">
+            </div>
+        </div>
+        
+        <button class="love-btn" onclick="calculateLove()" style="padding:12px 30px; font-size:16px;">Try Again 🔄</button>
+    </div>
+</div>
+
+<!-- Romantic Tamil Love Song -->
+<audio autoplay muted loop id="bgMusic">
+<source src="Vennilavu Saaral.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Unmute and play on user interaction
+document.addEventListener('click', function() {
+    const audio = document.getElementById('bgMusic');
+    audio.muted = false;
+    audio.play();
+}, { once: true });
+</script>
+
+<script>
+
+/* Page Navigation */
+function showPage(pageId){
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    // Show selected page
+    document.getElementById(pageId).classList.add('active');
+    
+    // Update nav buttons
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Reset fireworks canvas when going to home
+    if(pageId === 'home'){
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+}
+
+/* Hamburger Menu Toggle */
+function toggleMenu(){
+    const hamburger = document.getElementById('hamburger');
+    const navbar = document.getElementById('navbar');
+    hamburger.classList.toggle('active');
+    navbar.classList.toggle('active');
+}
+
+function closeMenu(){
+    const hamburger = document.getElementById('hamburger');
+    const navbar = document.getElementById('navbar');
+    hamburger.classList.remove('active');
+    navbar.classList.remove('active');
+}
+
+/* Floating hearts */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,200);
+
+/* Floating Love Quotes */
+const loveQuotes = [
+    "Forever is not enough with you ❤️",
+    "You are my greatest blessing 💕",
+    "Every moment with you is special 💫",
+    "My heart belongs to you 💘",
+    "You complete me 💕",
+    "I love you endlessly 💗",
+    "You are my soulmate 💑",
+    "Together forever 🌹",
+    "My love for you grows every day 💖",
+    "You make me smile 😊💕",
+    "Forever yours, always 💕",
+    "In your eyes, I found my home ❤️",
+    "You are my today and all my tomorrows 💕",
+    "My heart chose you 💘",
+    "With you, I am complete 💫",
+    "You are my sweetest dream 🌙💕",
+    "I fall for you more each day ❤️",
+    "You are my forever love 💕",
+    "Life is better with you 😊❤️",
+    "You are my greatest adventure 🌟💕"
+];
+
+function createFloatingQuote(){
+    const quote = loveQuotes[Math.floor(Math.random() * loveQuotes.length)];
+    const quoteEl = document.createElement('div');
+    quoteEl.className = 'floating-quote';
+    quoteEl.innerHTML = quote;
+    
+    const x = Math.random() * (window.innerWidth - 300);
+    const duration = 8 + Math.random() * 4;
+    const delay = Math.random() * 2;
+    
+    quoteEl.style.left = x + 'px';
+    quoteEl.style.bottom = '-50px';
+    quoteEl.style.animation = `floatUp ${duration}s linear ${delay}s forwards`;
+    
+    document.body.appendChild(quoteEl);
+    
+    setTimeout(() => quoteEl.remove(), (duration + delay) * 1000);
+}
+
+// Create floating quotes every 4-6 seconds
+setInterval(createFloatingQuote, 5000);
+
+/* Love Calculator */
+const loveMessages = {
+    100: { message: "Made in Heaven! 💫 Perfect Match!", emoji: "👼💑" },
+    95: { message: "Soulmates Forever! 🌟 You two are destiny!", emoji: "💫💕" },
+    90: { message: "100% True Love! 💗 Forever Together!", emoji: "💑✨" },
+    85: { message: "Deeply in Love! 💖 Perfect Connection!", emoji: "❤️🔥" },
+    80: { message: "Amazing Love! 💘 You Complete Each Other!", emoji: "💕🌹" },
+    75: { message: "Strong Love! 💞 Keep Growing Together!", emoji: "👫💕" },
+    70: { message: "Real Love! 💗 Beautiful Together!", emoji: "💑🌹" },
+    65: { message: "Great Chemistry! ✨ Love is Blooming!", emoji: "🌹💫" },
+    60: { message: "True Connection! 💕 Keep the Love Alive!", emoji: "💘✨" },
+    50: { message: "Love is Here! 💖 Special Bond!", emoji: "💑💕" }
+};
+
+function calculateLove(){
+    // Get random percentage (mostly high, because it's Logesh and Jayasri!)
+    const randomLove = Math.floor(Math.random() * 50) + 51; // 51-100
+    
+    // Find closest message
+    let message = loveMessages[100];
+    const percentages = Object.keys(loveMessages).map(Number).sort((a,b) => b-a);
+    for(let p of percentages){
+        if(randomLove >= p){
+            message = loveMessages[p];
+            break;
+        }
+    }
+    
+    // Display result with animation
+    const percentEl = document.getElementById('percentage');
+    const messageEl = document.getElementById('loveMessage');
+    const emojiEl = document.getElementById('loveEmoji');
+    const resultDiv = document.getElementById('lovePercentage');
+    const resultText = document.getElementById('loveResult');
+    
+    resultText.style.display = 'none';
+    resultDiv.style.display = 'block';
+    messageEl.style.display = 'block';
+    emojiEl.style.display = 'block';
+    
+    // Animate percentage count
+    let current = 0;
+    const increment = randomLove / 30;
+    const counter = setInterval(() => {
+        current += increment;
+        if(current >= randomLove){
+            current = randomLove;
+            clearInterval(counter);
+        }
+        percentEl.textContent = Math.floor(current);
+    }, 30);
+    
+    messageEl.innerHTML = message.message;
+    emojiEl.innerHTML = message.emoji;
+}
+
+/* Lyrics typing effect */
+const text="My heart belongs to you forever ❤️";
+let i=0;
+function typing(){
+    if(i<text.length){
+        document.getElementById("lyrics").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,100);
+    }
+}
+setTimeout(typing, 500);
+
+/* Proposal popup */
+function proposal(){
+    alert("Logesh, my love...\n\n❤️ You are my greatest blessing\n❤️ My heart beats for you\n❤️ Forever is not enough\n❤️ I love you endlessly\n\n- Jayasri 💕");
+}
+
+/* Blooming Rose */
+let petalCount = 0;
+function bloomPetal(){
+    if(petalCount < 8){
+        petalCount++;
+        const petal = document.getElementById('petal-' + petalCount);
+        if(petal){
+            petal.style.opacity = '1';
+            document.getElementById('bloomCount').innerHTML = 'Petals Bloomed: ' + petalCount + '/8';
+        }
+    }
+    if(petalCount === 8){
+        const btn = document.querySelector('button[onclick="bloomPetal()"]');
+        btn.innerHTML = '🌹 Rose in Full Bloom!';
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+        btn.style.cursor = 'default';
+    }
+}
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+    const x=Math.random()*canvas.width;
+    const y=Math.random()*canvas.height/2;
+    for(let i=0;i<80;i++){
+        ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+        ctx.beginPath();
+        ctx.arc(x+Math.random()*150-75,y+Math.random()*150-75,3,0,Math.PI*2);
+        ctx.fill();
+    }
+    setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),400);
+}
+setInterval(firework,1200);
+
+/* Responsive canvas */
+window.addEventListener('resize', ()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
